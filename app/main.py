@@ -8,3 +8,7 @@ def home():
 @app.get("/health")
 def health():
     return {"status":"healthy"}
+
+@app.post("/ask")
+def ask():
+    return {"answer":"I am coming soon..."};
