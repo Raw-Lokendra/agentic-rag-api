@@ -3,3 +3,8 @@ name = "agentic-rag-api"
 version = "0.1.0"
 description = "Production-style AI Engineering Bootcamp project"
 requires-python = ">=3.9"
+
+dependencies = [
+    "fastapi",
+    "uvicorn"
+]
