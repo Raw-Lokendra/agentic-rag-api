@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from app.model.request import AskRequest
+from app.model.response import AskResponse
+
 
 app = FastAPI()
 
@@ -11,7 +13,7 @@ def home():
 def health():
     return {"status":"healthy"}
 
-@app.post("/ask")
+@app.post("/ask", response_model=AskResponse)
 def ask(askRequest : AskRequest):
-    return {"Received" : askRequest.prompt};
-
+    #return {"Received" : askRequest.prompt};
+    return AskResponse(answer= f"you asked : {askRequest.prompt}")
