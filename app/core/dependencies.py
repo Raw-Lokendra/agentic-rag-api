@@ -5,4 +5,5 @@ def get_openai_service():
     return OpenAIService()
 
 def get_ai_service():
-    return AIService()
+    openai = get_openai_service()
+    return AIService(openai)

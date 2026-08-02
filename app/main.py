@@ -24,10 +24,8 @@ def envCong():
         "app_name":settings.app_name,
         "app_environment":settings.environment,
         "model_name":settings.openai_model,
-        "openai_key":settings.openai_api_key,
-        "openai_base_url":settings.openai_base_url 
     }
 
 @app.post("/ask", response_model=AskResponse)
-def ask(askRequest : AskRequest, aiService: AIService=Depends(get_ai_service)):
-    return aiService.ask(askRequest)
+def ask(request : AskRequest, service: AIService=Depends(get_ai_service)):
+    return service.ask(request)
