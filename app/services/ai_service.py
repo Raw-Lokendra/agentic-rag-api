@@ -6,5 +6,5 @@ class AIService:
         self.openai_service=openai_service
                 
     def ask(self, askRequest:AskRequest)-> AskResponse:
-        answer = self.openai_service.ask(askRequest.prompt)
-        return AskResponse(answer=answer)
+        result = self.openai_service.ask(askRequest.prompt)
+        return AskResponse(answer=result["answer"],usage=result["usage"])
