@@ -1,5 +1,6 @@
 from openai import OpenAI, OpenAIError
 from app.core.settings import settings
+from app.prompts.tutor import SYSTEM_PROMPT
 class OpenAIService:
     def __init__(self):
         self.client = OpenAI(
@@ -18,11 +19,17 @@ class OpenAIService:
         try:
             response = self.client.chat.completions.create(
                 model=settings.openai_model,
-                messages=[{
+                messages=[
+                    {
+                     "role":"system",
+                     "content":SYSTEM_PROMPT
+                    },
+                    {
                     "role":"user",
                     "content":prompt
                  }
-                ]
+                ],
+                temperature=0
             )
         except OpenAIError as ex:
             raise RuntimeError(f"Error occured while calling OpenAI : {ex}")
