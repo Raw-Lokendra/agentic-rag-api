@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi import Depends
+from fastapi.responses import StreamingResponse
 from app.model.request import AskRequest
 from app.model.response import AskResponse
 from app.services.openai_service import OpenAIService
@@ -28,4 +29,6 @@ def envCong():
 
 @app.post("/ask", response_model=AskResponse)
 def ask(request : AskRequest, service: AIService=Depends(get_ai_service)):
-    return service.ask(request)
+    #return service.stream(request)
+    generator = service.stream(request)
+    return StreamingResponse(generator,media_type="text/plain")

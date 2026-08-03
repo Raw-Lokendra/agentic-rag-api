@@ -5,6 +5,7 @@ class AIService:
     def __init__(self, openai_service: OpenAIService):
         self.openai_service=openai_service
                 
-    def ask(self, askRequest:AskRequest)-> AskResponse:
-        result = self.openai_service.ask(askRequest.prompt)
-        return AskResponse(answer=result["answer"],usage=result["usage"])
+    #def stream(self, askRequest:AskRequest)-> AskResponse:
+    def stream(self, askRequest:AskRequest):
+        return self.openai_service.stream(askRequest.prompt)
+        #return AskResponse(answer=result["answer"],usage=result["usage"])
